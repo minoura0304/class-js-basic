@@ -24,6 +24,23 @@ const gadgetDescs = [
   'スマートフォンを約3回フル充電できる大容量と急速充電に対応しています。',
 ];
 
+// 動的にテキストを挿入
+// for (let i = 0; i < gadgetBtns.length; i++) {
+//   gadgetBtns[i].textContent = gadgetTitle[i];
+// }
+
+// ボタン自体に挿入
+// const tabGroup = document.querySelector('.tab-group');
+// let tabGroupInner = '';
+
+// for (let i = 0; i < gadgetTitles.length; i++) {
+//   tabGroupInner += `<button type="button" class="gadget-btn">${gadgetTitles[i]}</button>`;
+// }
+// tabGroup.innerHTML = tabGroupInner;
+
+// // 生成してから要素を取得する
+// const gadgetBtns = document.querySelectorAll('.gadget-btn');
+
 const showGadget = (index) => {
   currentGadgetIndex = index;
   gadgetTitle.textContent = gadgetTitles[index];
