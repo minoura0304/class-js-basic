@@ -82,10 +82,22 @@ togglePwBtn.addEventListener('click', () => {
 const itemInput = document.getElementById('item-input');
 const addItemBtn = document.getElementById('add-item-btn');
 const itemList = document.getElementById('item-list');
+const items = [];
 
-let items = 0;
+addItemBtn.addEventListener('click', () => {
+  const value = itemInput.value;
 
-addItemBtn.addEventListener('click', () => {});
+  if (value !== '') {
+    items.push(value);
+    itemInput.value = '';
+  }
+  let listHtml = '';
+
+  for (let v = 0; v < items.length; v++) {
+    listHtml += `<li>${items[v]}</li>`;
+  }
+  itemList.innerHTML = listHtml;
+});
 // ==================================================
 // 【課題5】サイズ選択の排他制御（単元5：querySelectorAll）
 // ==================================================
@@ -99,7 +111,7 @@ for (let i = 0; i < sizeBtn.length; i++) {
       sizeBtn[j].classList.remove('is-active');
     }
 
-    sizeBtn[i].classList.add = 'is-active';
-    sizeResult.textContent = `選択中のサイズ：${i}`;
+    sizeBtn[i].classList.add('is-active');
+    sizeResult.textContent = `選択中のサイズ：${sizeBtn[i].textContent}`;
   });
 }
