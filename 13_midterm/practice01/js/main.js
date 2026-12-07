@@ -52,6 +52,29 @@ themeBtn.addEventListener('click', () => {
 // 【課題8】二度と当たらない景品ガチャ（単元6：splice）
 // ==================================================
 
+const gachaResult = document.getElementById('gacha-result');
+const gachaRemaining = document.getElementById('gacha-remaining');
+const gachaBtn = document.getElementById('gacha-btn');
+
+const prizes = [
+  '特賞：ワイヤレスヘッドホン',
+  '1等：ギフト券 3,000円分',
+  '2等：オリジナルマグカップ',
+  '3等：ロゴステッカー',
+];
+
+gachaBtn.addEventListener('click', () => {
+  const randomIndex = Math.floor(Math.random() * prizes.length);
+  const picked = prizes.splice(randomIndex, 1)[0];
+  gachaResult.textContent = `${picked}`;
+  gachaRemaining.textContent = `残りの景品：${prizes.length}個`;
+
+  if (prizes.length === 0) {
+    gachaRemaining.textContent = 'すべての景品が終了しました';
+    gachaBtn.setAttribute('disabled', 'true');
+  }
+});
+
 // ==================================================
 // 【課題9】セール割引シミュレーター（単元7：引数とreturn）
 // ==================================================
