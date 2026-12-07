@@ -107,13 +107,24 @@ itemBBtn.addEventListener('click', () => {
 // 【課題10】映画チケット料金シミュレーター（単元7：総合）
 // ==================================================
 
-// const ticketTypeBtn = document.querySelector('.ticket-type-btn');
-// const lateShowBtn = document.getElementById('late-show-btn');
-// const ticketMinus = document.getElementById('ticket-minus');
-// const ticketPlus = document.getElementById('ticket-plus');
-// const ticketCountOpen = document.getElementById('ticket-count');
-// const ticketTotal = document.getElementById('ticket-total');
+const ticketTypeBtn = document.querySelector('.ticket-type-btn');
+const lateShowBtn = document.getElementById('late-show-btn');
+const ticketMinus = document.getElementById('ticket-minus');
+const ticketPlus = document.getElementById('ticket-plus');
+const ticketCountOpen = document.getElementById('ticket-count');
+const ticketTotal = document.getElementById('ticket-total');
 
-// let ticketIndex = 0;
-// let ticketCount = 1;
-// let isLateShow = false;
+const ticketType = [1800, 1500, 1000];
+
+let ticketIndex = 0;
+let ticketCount = 1;
+let isLateShow = false;
+
+const calcTicketPrice = (ticketIndex, ticketCount, isLateShow) => {
+  const unitPrice = ticketType[index];
+  let totalPrice = unitPrice * count;
+  if (isLate === true) {
+    totalPrice = Math.floor(totalPrice * 0.8);
+  }
+  return ticketTaxed;
+};
