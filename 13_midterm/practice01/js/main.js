@@ -1,84 +1,117 @@
-// 13_中間総合演習（後半）
-console.log('practice02 ready');
+// 13_中間総合演習（前半）
 
 // ==================================================
-// 【課題6】今日のランチ抽選（単元6：Mathオブジェクト）
-// ==================================================
-const lunchResult = document.getElementById('lunch-result');
-const lunchBtn = document.getElementById('lunch-btn');
-
-const lunchMenus = [
-  'カレーライス',
-  '醤油ラーメン',
-  'ハンバーグ定食',
-  'サーモン丼',
-  'パスタ',
-];
-
-lunchBtn.addEventListener('click', () => {
-  const randomIndex = Math.floor(Math.random() * lunchMenus.length);
-  lunchResult.textContent = lunchMenus[randomIndex];
-});
-
-// ==================================================
-// 【課題7】連続重複なしのテーマカラー切替（単元6：while文）
+// 【課題1】いいねボタンとカウント表示（単元1・2・3）
 // ==================================================
 
-const themeBox = document.getElementById('theme-box');
-const themeName = document.getElementById('theme-name');
-const themeBtn = document.getElementById('theme-btn');
+const likeStatus = document.getElementById('like-status');
+const likeBtn = document.getElementById('like-btn');
 
-const themeClasses = ['theme-blue', 'theme-green', 'theme-pink', 'theme-dark'];
-const themeLabels = [
-  'オーシャンブルー',
-  'フォレストグリーン',
-  'サクラピンク',
-  'ナイトダーク',
-];
+let likeCount = 0;
 
-let lastThemeIndex = -1;
-
-themeBtn.addEventListener('click', () => {
-  let newThemeIndex = Math.floor(Math.random() * themeClasses.length);
-  while (newThemeIndex === lastThemeIndex) {
-    newThemeIndex = Math.floor(Math.random() * themeClasses.length);
+likeBtn.addEventListener('click', () => {
+  likeBtn.classList.toggle('is-liked');
+  if (likeBtn.classList.contains('is-liked')) {
+    likeCount++;
+    likeBtn.textContent = '♥ いいね済み';
+  } else {
+    likeCount--;
+    likeBtn.textContent = '♡ いいねする';
   }
 
-  themeName.textContent = `現在のテーマ：${themeLabels[newThemeIndex]}`;
-
-  lastThemeIndex = newThemeIndex;
+  likeStatus.textContent = `現在のいいね数：${likeCount}件`;
 });
+
 // ==================================================
-// 【課題8】二度と当たらない景品ガチャ（単元6：splice）
+// 【課題2】ポイントに応じた会員ランク判定（単元4：if文）
 // ==================================================
 
-const gachaResult = document.getElementById('gacha-result');
-const gachaRemaining = document.getElementById('gacha-remaining');
-const gachaBtn = document.getElementById('gacha-btn');
+const pointDisplay = document.getElementById('point-display');
+const rankBadge = document.getElementById('rank-badge');
+const addPointBtn = document.getElementById('add-point-btn');
+const resetPointBtn = document.getElementById('reset-point-btn');
 
-const prizes = [
-  '特賞：ワイヤレスヘッドホン',
-  '1等：ギフト券 3,000円分',
-  '2等：オリジナルマグカップ',
-  '3等：ロゴステッカー',
-];
+let points = 0;
 
-gachaBtn.addEventListener('click', () => {
-  const randomIndex = Math.floor(Math.random() * prizes.length);
-  const picked = prizes.splice(randomIndex, 1)[0];
-  gachaResult.textContent = `${picked}`;
-  gachaRemaining.textContent = `残りの景品：${prizes.length}個`;
+addPointBtn.addEventListener('click', () => {
+  points += 15;
+  pointDisplay.textContent = `現在のポイント：${points}pt`;
+  rankBadge.classList.remove = 'is-silver';
+  rankBadge.classList.remove = 'is-gold';
 
-  if (prizes.length === 0) {
-    gachaRemaining.textContent = 'すべての景品が終了しました';
-    gachaBtn.setAttribute('disabled', 'true');
+  if (points >= 60) {
+    rankBadge.textContent = 'ゴールド会員';
+    rankBadge.classList.add = 'is-gold';
+  } else if (points >= 30) {
+    rankBadge.textContent = 'シルバー会員';
+    rankBadge.classList.add = 'is-silver';
+  } else {
+    rankBadge.textContent = 'ブロンズ会員';
   }
 });
 
-// ==================================================
-// 【課題9】セール割引シミュレーター（単元7：引数とreturn）
-// ==================================================
+resetPointBtn.addEventListener('click', () => {
+  points = 0;
+  pointDisplay.textContent = `現在のポイント：0pt`;
+  rankBadge.textContent = 'ブロンズ会員';
+  rankBadge.classList.remove = 'is-silver';
+  rankBadge.classList.remove = 'is-gold';
+});
 
 // ==================================================
-// 【課題10】映画チケット料金シミュレーター（単元7：総合）
+// 【課題3】パスワードの表示・非表示切替（単元4：属性操作）
 // ==================================================
+
+const passwordInput = document.getElementById('password-input');
+const togglePwBtn = document.getElementById('toggle-pw-btn');
+
+togglePwBtn.addEventListener('click', () => {
+  const currentType = passwordInput.getAttribute('type');
+  if (currentType === 'password') {
+    passwordInput.setAttribute('type', 'text');
+    passwordInput.textContent = '隠す';
+  } else {
+    passwordInput.setAttribute('type', 'password');
+    passwordInput.textContent = '表示する';
+  }
+});
+// ==================================================
+// 【課題4】持ち物リストの追加・表示（単元5：配列とfor文）
+// ==================================================
+
+const itemInput = document.getElementById('item-input');
+const addItemBtn = document.getElementById('add-item-btn');
+const itemList = document.getElementById('item-list');
+const items = [];
+
+addItemBtn.addEventListener('click', () => {
+  const value = itemInput.value;
+
+  if (value !== '') {
+    items.push(value);
+    itemInput.value = '';
+  }
+  let listHtml = '';
+
+  for (let v = 0; v < items.length; v++) {
+    listHtml += `<li>${items[v]}</li>`;
+  }
+  itemList.innerHTML = listHtml;
+});
+// ==================================================
+// 【課題5】サイズ選択の排他制御（単元5：querySelectorAll）
+// ==================================================
+
+const sizeBtn = document.querySelectorAll('.size-btn');
+const sizeResult = document.getElementById('size-result');
+
+for (let i = 0; i < sizeBtn.length; i++) {
+  sizeBtn[i].addEventListener('click', () => {
+    for (let j = 0; j < sizeBtn.length; j++) {
+      sizeBtn[j].classList.remove('is-active');
+    }
+
+    sizeBtn[i].classList.add('is-active');
+    sizeResult.textContent = `選択中のサイズ：${sizeBtn[i].textContent}`;
+  });
+}
